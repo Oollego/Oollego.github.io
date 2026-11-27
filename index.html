@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oleg Kasko - .NET Backend & AI Integration</title>
+<meta name="description" content="Oleg Kasko, .NET Backend Developer in El Campello, Spain. REST APIs, event-driven microservices on Azure and LLM features with the OpenAI SDK.">
+<meta property="og:title" content="Oleg Kasko - .NET Backend & AI Integration">
+<meta property="og:description" content="REST APIs, event-driven microservices on Azure and LLM features in .NET.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141414'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #efeee9;
+    --surface: #ffffff;
+    --ink: #141414;
+    --text: #2f2e2b;
+    --muted: #6d6a63;
+    --line: #d9d4c8;
+    --accent: #b9a8ef;
+    --accent-dark: #4a3a8f;
+    --accent-soft: #e9e3fb;
+    --panel: #e4dfd3;
+    --shadow: 0 1px 2px rgba(20, 20, 20, .05), 0 12px 32px rgba(20, 20, 20, .07);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 Montserrat, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding-inline: 24px; }
+
+  /* ---- header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(239, 238, 233, .88); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; }
+  header.scrolled { border-bottom-color: var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); }
+  .logo-mark { width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; letter-spacing: -.02em; }
+  .menu { display: flex; gap: 4px; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .menu a { padding: 7px 16px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--muted); transition: background .2s, color .2s; }
+  .menu a:hover { background: var(--accent-soft); color: var(--accent-dark); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 12px; font-weight: 700; font-size: 15px; border: 1px solid transparent; transition: transform .15s, box-shadow .2s, background .2s; cursor: pointer; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--ink); color: #fff; box-shadow: 0 6px 18px rgba(20, 20, 20, .18); }
+  .btn-primary:hover { background: var(--accent); color: var(--ink); }
+  .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .btn-sm { padding: 10px 18px; font-size: 14px; }
+  .btn svg { width: 17px; height: 17px; }
+
+  /* ---- hero */
+  .hero { text-align: center; padding-block: 52px 28px; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #2fb36d; box-shadow: 0 0 0 4px rgba(47, 179, 109, .15); }
+  h1 { margin: 24px auto 18px; max-width: 1060px; font-size: clamp(36px, 5.6vw, 64px); line-height: 1.04; font-weight: 800; letter-spacing: -.045em; color: var(--ink); }
+  h1 .accent { display: inline-block; background: var(--accent); color: var(--ink); padding: .04em .2em .1em; border-radius: .16em; line-height: 1; }
+  .lead { max-width: 660px; margin: 0 auto; font-size: 18px; color: var(--muted); }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+
+  /* ---- marquee */
+  .marquee { display: grid; gap: 16px; padding: 24px 0 40px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .track { display: flex; gap: 16px; width: max-content; animation: slide var(--speed, 60s) linear infinite; }
+  .row.reverse .track { animation-direction: reverse; }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(calc(-50% - 8px)); } }
+  .tile { flex: none; height: 96px; min-width: 96px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; place-items: center; }
+  .tile img { width: 54px; height: 54px; }
+  .tile.wide img { width: 72px; }
+  .tile.text { padding: 0 24px; text-align: left; place-items: center start; border: 0; }
+  .tile.text b { display: block; font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+  .tile.text small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; opacity: .85; margin-bottom: 3px; }
+  .t-arch { background: #e4dfd3; color: #3d3a33; }
+  .t-ai { background: #e5ddfb; color: #4a3a8f; }
+  .t-msg { background: #dfe6da; color: #36553a; }
+  .t-qa { background: #f1e4cc; color: #7a5718; }
+  .t-ops { background: #dde3e5; color: #33505c; }
+
+  /* ---- sections */
+  section { padding-block: 72px; }
+  .eyebrow { display: inline-block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .32em; color: var(--ink); }
+  h2 { margin: 10px 0 14px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 800; letter-spacing: -.035em; color: var(--ink); }
+  .sub { max-width: 640px; color: var(--muted); margin: 0; }
+  .head { margin-bottom: 40px; }
+  .head.center { text-align: center; } .head.center .sub { margin: 0 auto; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow); }
+  .stat .num { font-size: 44px; font-weight: 800; letter-spacing: -.04em; color: var(--ink); line-height: 1; }
+  .stat .num span { color: var(--accent-dark); }
+  .stat p { margin: 12px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(15, 27, 45, .06), 0 18px 40px rgba(15, 27, 45, .1); }
+  .card .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .tag { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); }
+  .tag.pet { background: var(--panel); color: var(--ink); }
+  .card .icon { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line); }
+  .card .icon svg { width: 22px; height: 22px; stroke: var(--ink); }
+  .card h3 { margin: 0 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .card > p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .card ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
+  .card li { position: relative; padding-left: 18px; }
+  .card li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 6px; height: 6px; border-radius: 2px; background: var(--accent-dark); }
+  .result { margin-top: auto; padding: 12px 14px; border-radius: 10px; background: var(--panel); color: var(--ink); font-size: 14px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .chip { font-size: 12.5px; font-weight: 500; padding: 5px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--text); }
+  .link { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--accent-dark); }
+  .link:hover { text-decoration: underline; }
+
+  .timeline { display: grid; gap: 20px; }
+  .job { display: grid; grid-template-columns: 260px 1fr; gap: 36px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; box-shadow: var(--shadow); }
+  .job .side { border-right: 1px solid var(--line); padding-right: 28px; }
+  .job .when { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .24em; color: var(--muted); }
+  .job .co { font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -.03em; line-height: 1.15; margin: 10px 0 6px; }
+  .job .role { font-size: 15px; font-weight: 600; color: var(--accent-dark); }
+  .job .site { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--accent); }
+  .job .side .chips { margin-top: 18px; }
+  .job .intro { margin: 0 0 22px; font-size: 16px; color: var(--text); }
+  .areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 28px; }
+  .area h4 { margin: 0 0 10px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; color: var(--ink); }
+  .area h4::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--accent); margin-right: 8px; }
+  .area ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.55; }
+  .area li { padding-left: 14px; position: relative; }
+  .area li::before { content: "-"; position: absolute; left: 0; color: var(--muted); }
+  .job.past { background: var(--surface); }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .group { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+  .group h3 { margin: 0 0 14px; font-size: 16px; color: var(--ink); }
+  .group .chips { margin: 0; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .fact { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .fact h3 { margin: 0 0 12px; font-size: 16px; color: var(--ink); }
+  .fact ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 14.5px; }
+  .fact li span { display: block; color: var(--muted); font-size: 13px; }
+
+  .contact { text-align: center; background: var(--ink); color: #cfcabf; border-radius: 20px; padding: 64px 28px; position: relative; overflow: hidden; }
+  .contact::before { content: ""; position: absolute; inset: -40% 30% auto; height: 340px; background: radial-gradient(closest-side, rgba(185, 168, 239, .45), transparent); }
+  .contact > * { position: relative; }
+  .contact h2 { color: #fff; } .contact .eyebrow { color: var(--accent); }
+  .contact .sub { color: #b5b0a6; margin: 0 auto; }
+  .contact .btn-ghost { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .18); }
+  footer { padding: 36px 0 48px; text-align: center; font-size: 14px; color: var(--muted); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .menu { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .projects, .skills, .facts { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 1fr; gap: 20px; }
+    .job .side { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    .areas { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding-inline: 16px; }
+    .hero { padding-top: 40px; }
+    .lead { font-size: 16px; }
+    .tile { height: 76px; min-width: 76px; border-radius: 20px; }
+    .tile img { width: 42px; height: 42px; }
+    .tile.text b { font-size: 15px; }
+    .stat .num { font-size: 36px; }
+    .card, .job { padding: 22px; }
+    .nav .btn-sm span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">OK</span>Oleg Kasko</a>
+    <nav class="menu">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="mailto:olegkaskodev@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span>Email me</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="badge"><span class="dot"></span>Right to work in Spain · El Campello · Available immediately</span>
+    <h1>.NET backend and <span class="accent">AI features</span> that work in production</h1>
+    <p class="lead">I am Oleg, a .NET Backend Developer with 4 years of commercial experience. I build REST APIs, event-driven microservices on Azure and LLM features with the OpenAI SDK.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#projects">See my work</a>
+      <a class="btn btn-ghost" href="#contact">Contact me</a>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Technologies and architecture I work with">
+    <div class="row" style="--speed: 70s"><div class="track" data-row="0"></div></div>
+    <div class="row reverse" style="--speed: 80s"><div class="track" data-row="1"></div></div>
+    <div class="row" style="--speed: 75s"><div class="track" data-row="2"></div></div>
+  </div>
+
+  <section class="wrap" aria-labelledby="impact">
+    <div class="head center reveal">
+      <span class="eyebrow">Impact</span>
+      <h2 id="impact">Results in numbers</h2>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="num">50<span>%</span></div><p>lower LLM costs after comparing models via OpenRouter</p></div>
+      <div class="stat reveal"><div class="num">2<span>h</span></div><p>of manual work saved per day by automating data entry</p></div>
+      <div class="stat reveal"><div class="num">3<span>x</span></div><p>smaller tables after finding and cleaning leftover data in production</p></div>
+      <div class="stat reveal"><div class="num">50<span>+</span></div><p>people use the system I built and supported every day</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="projects" aria-labelledby="projects-h">
+    <div class="head reveal">
+      <span class="eyebrow">Selected work</span>
+      <h2 id="projects-h">Projects</h2>
+      <p class="sub">Commercial work at UniLink and Mercury Marine Service, and my own projects on GitHub.</p>
+    </div>
+    <div class="projects">
+
+      <article class="card reveal">
+        <div class="top"><span class="tag">Commercial · UniLink</span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M7 9h4M7 13h7"/></svg></span></div>
+        <h3>AI screenshot parser</h3>
+        <p>Turns a screenshot of a website into a JSON configuration of blocks and styles.</p>
+        <ul>
+          <li>OpenAI SDK and multimodal LLMs analyse the screenshot.</li>
+          <li>Structured outputs and prompt optimization keep the results consistent.</li>
+          <li>Embeddings and vector search (RAG) over a library of 79 predefined blocks.</li>
+        </ul>
+        <div class="result">LLM costs reduced by 50% by comparing token usage, prompt size and output quality across models</div>
+        <div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">OpenAI SDK</span><span class="chip">RAG</span><span class="chip">Structured Outputs</span><span class="chip">OpenRouter</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="tag">Commercial · UniLink</span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span></div>
+        <h3>Event-driven email microservice</h3>
+        <p>I took ownership of building the service that sends the platform's emails.</p>
+        <ul>
+          <li>Azure Service Bus and background workers, Clean Architecture, Strategy pattern, DI.</li>
+          <li>Inbox pattern with retry and exponential backoff.</li>
+          <li>GitHub Actions CI/CD to Azure App Service; Key Vault and Application Insights.</li>
+        </ul>
+        <div class="result">No duplicate processing, and transient failures are handled</div>
+        <div class="chips"><span class="chip">ASP.NET Core</span><span class="chip">Azure Service Bus</span><span class="chip">EF Core</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div>
+        <a class="link" href="https://github.com/Oollego" target="_blank" rel="noopener">Open version on GitHub: EmailService →</a>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="tag">Commercial · Mercury Marine Service</span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18l-2 4H5zM6 17V9h12v8M12 9V3l5 3-5 3"/></svg></span></div>
+        <h3>Ship provisioning system</h3>
+        <p>Internal system for a maritime logistics company: requests, supply and customs data.</p>
+        <ul>
+          <li>Developed and maintained REST APIs with ASP.NET Core, EF Core and SQL Server.</li>
+          <li>Integrated third-party software and automated customs data entry via Excel export.</li>
+          <li>Faster queries with targeted indexes; services on AWS EC2 and S3.</li>
+        </ul>
+        <div class="result">About 2 hours of manual work saved per day · 50+ daily users</div>
+        <div class="chips"><span class="chip">ASP.NET Core</span><span class="chip">SQL Server</span><span class="chip">EF Core</span><span class="chip">AWS EC2</span><span class="chip">AWS S3</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="tag pet">Own project · GitHub</span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span></div>
+        <h3>PeriscopeAgent</h3>
+        <p>An AI agent harness: a text-only LLM draws step by step and sees the canvas only through a limited "periscope" view.</p>
+        <ul>
+          <li>The agent acts only through validated commands (tool calling).</li>
+          <li>Tracks iterations, tool calls, tokens, cost and timing for every run.</li>
+          <li>Stops automatically when budget limits are hit.</li>
+        </ul>
+        <div class="chips"><span class="chip">C#</span><span class="chip">.NET 10</span><span class="chip">xUnit</span><span class="chip">Tool Calling</span><span class="chip">Event Sourcing</span></div>
+        <a class="link" href="https://github.com/Oollego" target="_blank" rel="noopener">Code on GitHub →</a>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="tag">Commercial · UniLink</span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></div>
+        <h3>Production data fix</h3>
+        <p>Deleting a block did not remove all its related data.</p>
+        <ul>
+          <li>Found that 80% of records in two tables were leftovers from deleted blocks.</li>
+          <li>Cleaned up the data and proposed ON DELETE CASCADE as a permanent fix.</li>
+        </ul>
+        <div class="result">Table size reduced by 3x</div>
+        <div class="chips"><span class="chip">SQL</span><span class="chip">EF Core</span><span class="chip">Data cleanup</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="tag pet">Own project · GitHub</span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+        <h3>Booking Api</h3>
+        <p>REST API with secure sign-in, deployed with Docker on AWS.</p>
+        <ul>
+          <li>Token authentication; OAuth 2.0 with Google and Facebook; email confirmation.</li>
+          <li>Docker Compose, Nginx for HTTPS, MySQL; images stored in AWS S3.</li>
+        </ul>
+        <div class="chips"><span class="chip">ASP.NET Core Web API</span><span class="chip">Entity Framework</span><span class="chip">Docker Compose</span><span class="chip">Nginx</span><span class="chip">AWS</span><span class="chip">Swagger</span></div>
+        <a class="link" href="https://github.com/Oollego" target="_blank" rel="noopener">Code on GitHub →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="wrap" id="experience" aria-labelledby="exp-h">
+    <div class="head reveal">
+      <span class="eyebrow">Career</span>
+      <h2 id="exp-h">Experience</h2>
+    </div>
+    <div class="timeline">
+
+      <article class="job reveal">
+        <div class="side">
+          <div class="when">Nov 2025 - Present</div>
+          <div class="co">UniLink</div>
+          <div class="role">.NET Developer · Remote</div>
+          <a class="site" href="https://unil.ink" target="_blank" rel="noopener">unil.ink ↗</a>
+          <div class="chips"><span class="chip">C#</span><span class="chip">ASP.NET Core</span><span class="chip">Azure</span><span class="chip">Service Bus</span><span class="chip">OpenAI SDK</span><span class="chip">EF Core</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div>
+        </div>
+        <div>
+          <p class="intro">SaaS platform for creators: link-in-bio, e-commerce, email marketing and social scheduling. I work on the backend and on the AI features of the product.</p>
+          <div class="areas">
+            <div class="area"><h4>AI features</h4><ul>
+              <li>Developed an AI-powered screenshot parser with the OpenAI SDK and multimodal LLMs. It turns a screenshot into JSON configurations for website blocks and styles.</li>
+              <li>Used structured outputs and prompt optimization to keep AI results consistent.</li>
+              <li>Used embeddings and vector search (RAG) over a library of 79 predefined blocks.</li>
+              <li>Reduced LLM costs by 50% by comparing token usage, prompt size and output quality across models via OpenRouter.</li>
+            </ul></div>
+            <div class="area"><h4>Backend &amp; messaging</h4><ul>
+              <li>Took ownership of building an event-driven email microservice with Azure Service Bus and background workers.</li>
+              <li>Clean Architecture, Strategy pattern to resolve email command handlers, Dependency Injection.</li>
+              <li>Chose Azure Service Bus as a managed service, so there is no separate messaging infrastructure to maintain.</li>
+              <li>Implemented the Inbox pattern with retry and exponential backoff: no duplicate processing, transient failures handled.</li>
+              <li>Developed a REST API for QR code generation with SVG customization (SkiaSharp, LINQ to XML).</li>
+            </ul></div>
+            <div class="area"><h4>DevOps &amp; monitoring</h4><ul>
+              <li>Configured GitHub Actions CI/CD: automated build, testing and deployment to Azure App Service.</li>
+              <li>Integrated Azure Key Vault for secure configuration and Application Insights for monitoring.</li>
+            </ul></div>
+            <div class="area"><h4>Data quality</h4><ul>
+              <li>Found a production issue: deleting a block did not remove all related data, and 80% of records in two tables were leftovers.</li>
+              <li>Cleaned up the data, reduced the table size by 3x and proposed ON DELETE CASCADE as a permanent fix.</li>
+            </ul></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="side">
+          <div class="when">Apr 2023 - Sep 2025</div>
+          <div class="co">Mercury Marine Service</div>
+          <div class="role">.NET Developer · Odessa</div>
+          <div class="chips"><span class="chip">C#</span><span class="chip">ASP.NET Core</span><span class="chip">EF Core</span><span class="chip">SQL Server</span><span class="chip">AWS EC2</span><span class="chip">AWS S3</span><span class="chip">Excel export</span></div>
+        </div>
+        <div>
+          <p class="intro">Backend developer in maritime logistics. I developed and supported the internal ship provisioning system of the company, in the same business I worked in for many years before IT.</p>
+          <div class="areas">
+            <div class="area"><h4>System &amp; APIs</h4><ul>
+              <li>Developed and maintained REST APIs used by 50+ people every day.</li>
+              <li>Integrated backend APIs with frontend applications.</li>
+              <li>Deployed and supported services on AWS EC2 and S3.</li>
+            </ul></div>
+            <div class="area"><h4>Automation</h4><ul>
+              <li>Integrated third-party software with our system to automate routine data entry, saving about 2 hours of manual work per day.</li>
+              <li>Automated customs data entry via Excel export integration.</li>
+            </ul></div>
+            <div class="area"><h4>Performance</h4><ul>
+              <li>Improved query performance by adding targeted indexes and selecting only required data.</li>
+            </ul></div>
+            <div class="area"><h4>Work with the business</h4><ul>
+              <li>Worked with business users to understand their requirements and turn them into backend solutions.</li>
+            </ul></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="job past reveal">
+        <div class="side">
+          <div class="when">2005 - 2023</div>
+          <div class="co">Before IT</div>
+          <div class="role">Mercury Marine Service, MTA, IVT</div>
+          <div class="chips"><span class="chip">Odesa</span><span class="chip">Chornomorsk</span><span class="chip">Yuzhny</span><span class="chip">Mykolaiv</span></div>
+        </div>
+        <div>
+          <p class="intro">18 years in maritime operations: ship agent, freight forwarder, ship supply and ship repair coordination. This is why I understand business users and what they need from software.</p>
+          <div class="areas">
+            <div class="area"><h4>Technical work on vessels</h4><ul>
+              <li>Organised different kinds of technical work on vessels with teams of up to 20 people.</li>
+              <li>Took part in each job from the first correspondence to completion.</li>
+              <li>Controlled deadlines, quality and safety of the work.</li>
+            </ul></div>
+            <div class="area"><h4>Ownership</h4><ul>
+              <li>Took ownership of whole areas of work: organising and carrying out cargo clearance and technical works.</li>
+              <li>Acted as the link between ship crews, contractors, suppliers and port authorities.</li>
+            </ul></div>
+            <div class="area"><h4>Ship agency &amp; forwarding</h4><ul>
+              <li>Ship agent for 5 years: 5-6 vessel calls per month (LPG gas carriers).</li>
+              <li>Freight forwarding in Chornomorsk and Odesa: road transport and cargo clearance at the airport.</li>
+            </ul></div>
+            <div class="area"><h4>Ship supply</h4><ul>
+              <li>10-15 customer requests per month for all vessel types, from request to delivery on board.</li>
+              <li>Spare parts by ISSA and IMPA catalogues, cost calculation, ordering from suppliers.</li>
+            </ul></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="wrap" id="skills" aria-labelledby="skills-h">
+    <div class="head reveal">
+      <span class="eyebrow">Toolbox</span>
+      <h2 id="skills-h">Skills</h2>
+    </div>
+    <div class="skills">
+      <div class="group reveal"><h3>Backend</h3><div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">.NET Framework 4.6.2</span><span class="chip">ASP.NET Core Web API</span><span class="chip">LINQ</span><span class="chip">Serilog</span><span class="chip">JSON</span><span class="chip">XML</span></div></div>
+      <div class="group reveal"><h3>AI</h3><div class="chips"><span class="chip">OpenAI SDK</span><span class="chip">LLM Integration</span><span class="chip">Multimodal LLMs</span><span class="chip">Structured Outputs</span><span class="chip">Embeddings</span><span class="chip">RAG</span><span class="chip">Tool Calling</span><span class="chip">AI Agents</span><span class="chip">Prompt Engineering</span></div></div>
+      <div class="group reveal"><h3>Architecture</h3><div class="chips"><span class="chip">Microservices</span><span class="chip">Clean Architecture</span><span class="chip">SOLID</span><span class="chip">DDD</span><span class="chip">Event-Driven Architecture</span><span class="chip">Event Sourcing</span><span class="chip">REST API</span><span class="chip">Design Patterns</span></div></div>
+      <div class="group reveal"><h3>Messaging &amp; Processing</h3><div class="chips"><span class="chip">Azure Service Bus</span><span class="chip">Message Queues</span><span class="chip">Background Services</span><span class="chip">Inbox Pattern</span><span class="chip">Retry Policies</span><span class="chip">Idempotency</span></div></div>
+      <div class="group reveal"><h3>Data &amp; Cloud</h3><div class="chips"><span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">EF Core</span><span class="chip">Query Optimization</span><span class="chip">Azure</span><span class="chip">App Service</span><span class="chip">Key Vault</span><span class="chip">Application Insights</span><span class="chip">AWS (EC2, S3)</span><span class="chip">Docker</span></div></div>
+      <div class="group reveal"><h3>Quality &amp; Tools</h3><div class="chips"><span class="chip">xUnit</span><span class="chip">Moq</span><span class="chip">Unit &amp; Integration Testing</span><span class="chip">GitHub Actions</span><span class="chip">CI/CD</span><span class="chip">Git</span><span class="chip">Swagger</span><span class="chip">Postman</span><span class="chip">Claude Code</span><span class="chip">GitHub Copilot</span></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="facts-h">
+    <div class="head reveal">
+      <span class="eyebrow">Background</span>
+      <h2 id="facts-h">Education, certifications &amp; languages</h2>
+    </div>
+    <div class="facts">
+      <div class="fact reveal"><h3>Education</h3><ul>
+        <li>Computer Science and Programming<span>IT STEP Academy, Odessa · 2021-2024</span></li>
+        <li>EPAM Fundamentals (.NET)<span>C# Advanced, Design Patterns, Architecture · 2025</span></li>
+        <li>Specialist Degree (equivalent to a Master's)<span>Odessa National Maritime University · 2000-2005</span></li>
+      </ul></div>
+      <div class="fact reveal"><h3>Certifications</h3><ul>
+        <li>Microsoft Azure Fundamentals (AZ-900)<span>Microsoft · Jun 2026 · ID 55391874F4DB0F4E</span></li>
+        <li>Claude Code 101<span>Claude Code Community · Nov 2026</span></li>
+        <li>Claude Platform 101<span>Claude Code Community · Nov 2026</span></li>
+        <li>Claude 101<span>Anthropic · Nov 2026</span></li>
+      </ul></div>
+      <div class="fact reveal"><h3>Languages</h3><ul>
+        <li>English<span>B2</span></li>
+        <li>Spanish<span>A1, actively learning</span></li>
+        <li>Ukrainian, Russian<span>Native</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="contact reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Looking for a .NET Backend or AI Integration role</h2>
+      <p class="sub">Based in El Campello, Spain, with the right to work in Spain. Remote, hybrid or on-site, and open to relocation.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:olegkaskodev@gmail.com">olegkaskodev@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/oleg-kasko-78237222b" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/Oollego" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Oleg Kasko · El Campello, Spain</footer>
+
+<script>
+  // Tiles for the moving rows: [type, value, label, (category)]
+  const I = (file, name, wide) => ({ icon: file, name, wide });
+  const T = (name, cat, cls) => ({ text: name, cat, cls });
+  const rows = [
+    [I('csharp-original', 'C#'), T('Microservices', 'Architecture', 't-arch'), I('dot-net-original', '.NET'), T('OpenAI SDK', 'AI', 't-ai'),
+     I('azure-original', 'Azure'), T('Clean Architecture', 'Architecture', 't-arch'), I('docker-original', 'Docker'), T('RAG', 'AI', 't-ai'),
+     I('dotnetcore-original', '.NET Core'), T('Azure Service Bus', 'Messaging', 't-msg'), I('microsoftsqlserver-original', 'SQL Server'),
+     T('Structured Outputs', 'AI', 't-ai'), I('amazonwebservices-original-wordmark', 'AWS', true), T('DDD', 'Architecture', 't-arch'), I('githubactions-original', 'GitHub Actions')],
+    [T('Event-Driven', 'Architecture', 't-arch'), I('postgresql-original', 'PostgreSQL'), T('Inbox Pattern', 'Messaging', 't-msg'), I('git-original', 'Git'),
+     T('SOLID', 'Architecture', 't-arch'), I('swagger-original', 'Swagger'), T('Retry + Backoff', 'Reliability', 't-msg'), I('github-original', 'GitHub'),
+     T('REST API', 'Architecture', 't-arch'), I('postman-original', 'Postman'), T('Idempotency', 'Reliability', 't-msg'), I('mysql-original', 'MySQL'),
+     T('Event Sourcing', 'Architecture', 't-arch'), I('nginx-original', 'Nginx'), T('Background Services', 'Processing', 't-msg')],
+    [T('Multimodal LLMs', 'AI', 't-ai'), I('javascript-original', 'JavaScript'), T('xUnit + Moq', 'Testing', 't-qa'), I('html5-original', 'HTML'),
+     T('Tool Calling', 'AI', 't-ai'), I('css3-original', 'CSS'), T('CI/CD', 'DevOps', 't-ops'), I('json-original', 'JSON'), T('Embeddings', 'AI', 't-ai'),
+     I('react-original', 'React'), T('Key Vault', 'Azure', 't-ops'), I('sass-original', 'SCSS'), T('Claude Code', 'AI tools', 't-ai'), I('xml-original', 'XML'),
+     T('App Insights', 'Monitoring', 't-ops'), T('GitHub Copilot', 'AI tools', 't-ai'), T('EF Core', 'Data', 't-arch')],
+  ];
+  const tile = (t) => t.icon
+    ? `<div class="tile${t.wide ? ' wide' : ''}" title="${t.name}"><img src="icons/${t.icon}.svg" alt="${t.name}" loading="lazy"></div>`
+    : `<div class="tile text ${t.cls}"><span><small>${t.cat}</small><b>${t.text}</b></span></div>`;
+  document.querySelectorAll('.track').forEach((track) => {
+    const html = rows[track.dataset.row].map(tile).join('');
+    track.innerHTML = html + `<div style="display:contents" aria-hidden="true">${html}</div>`;
+  });
+
+  // Header border on scroll and fade-in on view
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
