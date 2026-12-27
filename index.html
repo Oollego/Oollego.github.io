@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oleg Kasko - .NET Backend & AI Integration</title>
-<meta name="description" content="Oleg Kasko, .NET Backend Developer in El Campello, Spain. REST APIs, event-driven microservices on Azure and LLM features with the OpenAI SDK.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oollego.github.io/">
 <meta property="og:title" content="Oleg Kasko - .NET Backend & AI Integration">
-<meta property="og:description" content="REST APIs, event-driven microservices on Azure and LLM features in .NET.">
+<meta property="og:description" content="Oleg Kasko, .NET Backend Developer in El Campello, Spain. REST APIs, event-driven microservices on Azure and LLM features with the OpenAI SDK.">
+<meta property="og:image" content="https://oollego.github.io/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Oleg Kasko, .NET Backend Developer in El Campello, Spain. REST APIs, event-driven microservices on Azure and LLM features with the OpenAI SDK.">
 <meta name="theme-color" content="#F3EEE3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B1F2A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='28' fill='%23F3EEE3' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,9 +93,10 @@
   /* ---- numbers */
   .numbers { border-block: 2px solid var(--ink); background: var(--paper); }
   .numbers .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0 32px; }
+  @media (min-width: 700px) { .numbers .wrap { grid-template-columns: repeat(auto-fit, minmax(216px, 1fr)); } }
   .metric { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 36px 0; text-decoration: none; color: var(--ink); }
   .metric:hover { color: var(--ink); }
-  .metric b { font-family: var(--display); font-weight: 800; font-size: clamp(72px, 19vw, 104px); line-height: .9; font-variant-numeric: tabular-nums; }
+  .metric b { font-family: var(--display); font-weight: 800; font-size: clamp(64px, 17vw, 104px); line-height: .9; font-variant-numeric: tabular-nums; }
   .metric i { width: 56px; height: 6px; background: var(--red); }
   .metric > span { font-size: 16px; color: var(--muted); }
 
@@ -106,6 +113,12 @@
   .tag b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1; white-space: nowrap; }
   .tag.ai { background: var(--ink); color: var(--bg); }
   .tag.ai small { color: var(--teal-light); }
+
+  /* ---- parts that fold: on a phone, and the time before IT on any screen */
+  .fold > summary { display: none; cursor: pointer; width: fit-content; padding: 10px 0; font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--teal); text-decoration: underline; text-underline-offset: 4px; }
+  .fold.always > summary { display: list-item; }
+  .fold[open] > summary { margin-bottom: 8px; }
+  @media (max-width: 700px) { .fold > summary { display: list-item; } }
 
   /* ---- sections */
   .sec { padding-block: 72px 40px; display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 72px; }
@@ -136,7 +149,7 @@
   .flow { display: flex; flex-direction: column; gap: 8px; font-family: var(--mono); font-size: 14px; color: var(--muted); }
   .flow .line { position: relative; height: 9px; }
   .flow .line::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1.5px; background: var(--ink); }
-  .pk { position: absolute; left: 0; top: 0; width: 9px; height: 9px; background: var(--red); transition: left .8s cubic-bezier(.2, 0, 0, 1); }
+  .pk { position: absolute; left: 0; top: 0; width: 9px; height: 9px; background: var(--red); transition: left 4s ease-in-out; }
   .card:hover .pk { left: calc(100% - 9px); }
   .flow .steps { display: flex; justify-content: space-between; gap: 8px; }
   .card p { margin: 0; }
@@ -144,10 +157,46 @@
   .res { border-left: 6px solid var(--red); padding: 4px 0 4px 12px; font-weight: 600; font-size: 16px; }
   .card .foot { margin-top: auto; font-family: var(--mono); font-size: 14px; color: var(--muted); border-top: 1px solid var(--ink); padding-top: 14px; }
 
+  .feature { background: var(--paper); border: 2px solid var(--ink); padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; scroll-margin-top: 90px; transition: opacity .24s; }
+  .feature-text { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .feature h3 { margin: 0; font-size: 38px; }
+  .feature p { margin: 0; }
+  .feature .btn { align-self: flex-start; }
+  .feature ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: var(--muted); }
+  .feature .foot { font-family: var(--mono); font-size: 14px; color: var(--muted); border-top: 1px solid var(--ink); padding-top: 14px; }
+  .shots { flex: 1.4 1 480px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .shots a { display: block; }
+  .shots img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 18px; }
+  .shots.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots.wide a:first-child { grid-column: 1 / -1; }
+  .shots.wide img { border-radius: 8px; }
+  .shots figcaption { grid-column: 1 / -1; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  /* ---- email card: one envelope travels along the line, the rest is still */
+  .mailroom { flex: 1.4 1 480px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; align-items: start; }
+  .run { overflow-x: clip; grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 40px; }
+  .run::before { content: ""; position: absolute; left: 0; right: 0; top: 28px; border-top: 2px dashed var(--ink); }
+  .run b { position: relative; padding-top: 12px; text-align: center; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .run b::before { content: ""; position: absolute; left: 50%; top: -17px; width: 12px; height: 12px; margin-left: -6px; border: 2px solid var(--ink); background: var(--paper); }
+  .env { position: absolute; z-index: 1; top: 2px; left: 0; width: 100%; height: 21px; opacity: 0; animation: sail 12s ease-in-out infinite; will-change: transform; }
+  .env::before { content: ""; position: absolute; left: -15px; width: 30px; height: 21px; background: var(--red); }
+  .env::after { content: ""; position: absolute; left: -8px; top: -7px; width: 16px; height: 16px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg); clip-path: polygon(100% 40%, 100% 100%, 40% 100%); }
+  .desk { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .sheet { position: relative; display: block; }
+  .sheet img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
+  .sent { position: absolute; right: 6%; bottom: 10%; padding: 6px 12px 4px; border: 3px solid var(--red); color: var(--red); background: var(--paper); font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase; letter-spacing: .04em; transform: rotate(-8deg); }
+  .ledger { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); font-family: var(--mono); font-size: 13px; }
+  .feature .ledger { padding: 0; gap: 0; font-size: 13px; }
+  .ledger li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--ink); }
+  .ledger b { font-weight: 500; color: var(--teal); white-space: nowrap; }
+  .ledger b.skip { color: var(--red); }
+  .ways { flex: 1 1 100%; display: grid; gap: 8px; font-size: 16px; color: var(--muted); }
+  .ways .btn { justify-self: start; margin: 14px 0 10px; }
+  .mailroom figcaption { grid-column: 1 / -1; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  @keyframes sail { 0% { transform: translateX(12.5%); opacity: 0; } 5%, 8% { transform: translateX(12.5%); opacity: 1; } 27%, 32% { transform: translateX(37.5%); } 51%, 56% { transform: translateX(62.5%); } 75%, 88% { transform: translateX(87.5%); opacity: 1; } 95%, 100% { transform: translateX(87.5%); opacity: 0; } }
+
   .rows { display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
   .row { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 32px; padding: 26px 0; border-bottom: 1px solid var(--ink); scroll-margin-top: 90px; transition: opacity .24s; }
-  .row .bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .24s cubic-bezier(.2, 0, 0, 1); }
-  .row:hover .bar { transform: scaleX(1); }
   .row .num { flex: 0 0 40px; font-family: var(--mono); font-size: 14px; font-weight: 500; }
   .row .title { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
   .row h3 { margin: 0; font-size: 28px; line-height: 1.05; }
@@ -234,7 +283,12 @@
     .navl + a { margin-left: auto; }
     .status { flex-direction: column; align-items: flex-start; gap: 4px; }
     .status .sep { display: none; }
-    .card { padding: 22px; }
+    .card, .feature { padding: 22px; }
+    .feature h3 { font-size: 32px; }
+    .shots { gap: 8px; }
+    .mailroom { grid-template-columns: minmax(0, 1fr); }
+    .run b { font-size: 11px; }
+    .shots img { border-radius: 10px; }
     .card h3 { font-size: 32px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -313,8 +367,8 @@
     <div class="wrap">
       <a class="metric" href="#p1"><b><span data-count="50">50</span>%</b><i aria-hidden="true"></i><span>lower LLM costs after comparing models via OpenRouter</span></a>
       <a class="metric" href="#p4"><b><span data-count="2">2</span>h</b><i aria-hidden="true"></i><span>of manual work saved per day by automating data entry</span></a>
-      <a class="metric" href="#p5"><b><span data-count="3">3</span>x</b><i aria-hidden="true"></i><span>smaller tables after finding and cleaning leftover data in production</span></a>
-      <a class="metric" href="#p4"><b><span data-count="50">50</span>+</b><i aria-hidden="true"></i><span>people use the system I built and supported every day</span></a>
+      <a class="metric" href="#experience"><b><span data-count="3">3</span>x</b><i aria-hidden="true"></i><span>smaller tables after finding and cleaning leftover data in production</span></a>
+      <a class="metric" href="#experience"><b><span data-count="1000">1000</span>+</b><i aria-hidden="true"></i><span>users on UniLink, where I work on the backend and AI features</span></a>
     </div>
   </section>
 
@@ -341,38 +395,93 @@
       </div>
     </div>
 
-    <div class="cards rv">
-
-      <article id="p1" class="card" data-p="ai com">
+    <article id="p1" class="feature rv" data-p="ai com">
+      <div class="feature-text">
         <div class="card-top"><span>01</span><span class="badge">UNILINK · COMMERCIAL</span></div>
         <h3 class="display">AI screenshot parser</h3>
-        <div class="flow" aria-hidden="true"><div class="line"><span class="pk"></span></div><div class="steps"><span>screenshot</span><span>LLM</span><span>JSON config</span></div></div>
-        <p>Turns a screenshot of a website into a JSON configuration of blocks and styles.</p>
+        <p>Turns a screenshot of a web page into an editable UniLink page made of ready blocks.</p>
+<details class="fold" open><summary>How it works</summary>
         <ul>
-          <li>OpenAI SDK and multimodal LLMs analyse the screenshot.</li>
-          <li>Structured outputs and prompt optimization keep the results consistent.</li>
-          <li>Embeddings and vector search (RAG) over a library of 79 predefined blocks.</li>
+          <li>The user uploads a screenshot or pastes a website address.</li>
+          <li>AI finds the sections, reads the texts and picks a block for each one. A meaning-based search over the block catalogue (RAG) narrows the choice.</li>
+          <li>Colours, photo frames and fonts are taken from the screenshot.</li>
+          <li>The user checks the draft, changes blocks and texts, then creates the page.</li>
+          <li>Tested on labelled screenshots: the right block is among the candidates for 88% of sections.</li>
+          <li>Frontend built with React.</li>
         </ul>
+</details>
         <p class="res">LLM costs reduced by 50% by comparing token usage, prompt size and output quality across models</p>
-        <p class="foot">C# · .NET · OpenAI SDK · RAG · Structured Outputs · OpenRouter</p>
-      </article>
+        <a class="btn btn-dark btn-lg" href="screenshot-parser/index.html?lang=en">More about the parser</a>
+        <p class="foot">C# · .NET · React · OpenAI SDK · RAG · Structured Outputs · OpenRouter</p>
+      </div>
+      <figure class="shots wide">
+        <a href="screenshot-parser/index.html?lang=en"><img src="screenshot-parser/img/editor.jpg" width="1600" height="1000" alt="Editor: the screenshot, the new page and the fields side by side" loading="lazy"></a>
+        <a href="screenshot-parser/index.html?lang=en"><img src="screenshot-parser/img/choice.jpg" width="1600" height="1000" alt="AI explains why it chose a block and offers others" loading="lazy"></a>
+        <a href="screenshot-parser/index.html?lang=en"><img src="screenshot-parser/img/design.jpg" width="1600" height="1000" alt="Colours and layout taken from the screenshot" loading="lazy"></a>
+      </figure>
+    </article>
 
-      <article id="p2" class="card" data-p="msg cloud sql com">
+    <article id="p2" class="feature rv" data-p="msg cloud sql com">
+      <div class="feature-text">
         <div class="card-top"><span>02</span><span class="badge">UNILINK · COMMERCIAL</span></div>
-        <h3 class="display">Event-driven email microservice</h3>
-        <div class="flow" aria-hidden="true"><div class="line"><span class="pk"></span></div><div class="steps"><span>event</span><span>Service Bus</span><span>worker</span><span>email</span></div></div>
-        <p>I took ownership of building the service that sends the platform's emails.</p>
+        <h3 class="display">Event-driven email service</h3>
+        <p>Sends the platform's email: transactional letters, campaigns and sequences. It works in the background and tries again if sending fails.</p>
+<details class="fold" open><summary>How it works</summary>
         <ul>
-          <li>Azure Service Bus and background workers, Clean Architecture, Strategy pattern, DI.</li>
-          <li>Inbox pattern with retry and exponential backoff.</li>
-          <li>GitHub Actions CI/CD to Azure App Service; Key Vault and Application Insights.</li>
+          <li><strong>Event-driven:</strong> events and commands arrive through Azure Service Bus.</li>
+          <li><strong>Inbox pattern:</strong> a repeated event is recognised by its id and skipped.</li>
+          <li><strong>Retry with backoff:</strong> a failed letter is sent again after a growing pause.</li>
+          <li><strong>Clean Architecture:</strong> business rules are apart from the database and the queue.</li>
         </ul>
-        <p class="res">No duplicate processing, and transient failures are handled</p>
-        <p class="foot">ASP.NET Core · Azure Service Bus · EF Core · Docker · GitHub Actions · <a href="https://github.com/Oollego" target="_blank" rel="noopener">Open version on GitHub: EmailService</a></p>
-      </article>
+</details>
+      </div>
+      <figure class="mailroom">
+        <div class="run" aria-hidden="true">
+          <span class="env"></span>
+          <b>Event</b><b>Service Bus</b><b>Email service</b><b>Inbox</b>
+        </div>
+        <div class="desk">
+          <a class="sheet" href="email-service/index.html"><img src="email-service/img/verification.png" alt="Letter with a confirmation button" loading="lazy"><span class="sent" aria-hidden="true">Sent</span></a>
+          <ul class="ledger">
+            <li><span>user.registered</span><b>sent</b></li>
+            <li><span>same event again</span><b class="skip">skipped</b></li>
+            <li><span>mail server error</span><b class="skip">wait 1 min</b></li>
+            <li><span>second attempt</span><b>sent</b></li>
+          </ul>
+        </div>
+        <a class="sheet" href="email-service/index.html"><img src="email-service/img/code.png" alt="Letter with a confirmation code" loading="lazy"><span class="sent" aria-hidden="true">Sent</span></a>
+        <figcaption>How a letter travels, with example letters.</figcaption>
+      </figure>
+      <div class="ways">
+        <p><strong>Three ways to use it.</strong> The product does not build letters. It only tells the service one of these things.</p>
+        <p><strong>Event:</strong> “This happened.” The service decides what to do.</p>
+        <p><strong>Command:</strong> “Do this now.” One clear action.</p>
+        <p><strong>Sequence:</strong> “Do this over time.” Each person goes through it at their own pace.</p>
+        <a class="btn btn-dark btn-lg" href="email-service/index.html">More about the service</a>
+        <p class="foot">C# · .NET 9 · Azure Service Bus · EF Core · SQL Server · MJML · OpenAI SDK · <a href="https://github.com/Oollego/EmailService" target="_blank" rel="noopener">Open version on GitHub</a></p>
+      </div>
+    </article>
+
+    <article id="p-gps" class="feature rv" data-p="own">
+      <div class="feature-text">
+        <div class="card-top"><span>03</span><span class="badge own">OWN PROJECT · ANDROID · IN PROGRESS</span></div>
+        <h3 class="display">Waytempo GPS tracker</h3>
+        <p>An Android app for walking, running, cycling, driving and sailing. No ads, no account, tracks stay on the phone.</p>
+        <a class="btn btn-dark btn-lg" href="waytempo/index.html#en">More about the app</a>
+        <p class="foot">Kotlin · Jetpack Compose · Room · MapLibre · 565 unit tests · Developed with Claude Code</p>
+      </div>
+      <figure class="shots">
+        <a href="waytempo/index.html#en"><img src="waytempo/img/en_live.jpg" width="540" height="1111" alt="Tracking screen: a map with contour lines and large numbers" loading="lazy"></a>
+        <a href="waytempo/index.html#en"><img src="waytempo/img/en_track.jpg" width="540" height="1111" alt="Track page: the route on a terrain map" loading="lazy"></a>
+        <a href="waytempo/index.html#en"><img src="waytempo/img/en_sail.jpg" width="540" height="1111" alt="A sailing track on the sea chart" loading="lazy"></a>
+        <figcaption>Screenshots from an emulator with invented demo tracks.</figcaption>
+      </figure>
+    </article>
+
+    <div class="cards rv">
 
       <article id="p3" class="card" data-p="ai own">
-        <div class="card-top"><span>03</span><span class="badge own">OWN PROJECT · GITHUB</span></div>
+        <div class="card-top"><span>04</span><span class="badge own">OWN PROJECT · GITHUB</span></div>
         <h3 class="display">PeriscopeAgent</h3>
         <div class="flow" aria-hidden="true"><div class="line"><span class="pk"></span></div><div class="steps"><span>run</span><span>tool calls</span><span>tracking</span><span>budget</span></div></div>
         <p>An AI agent harness: a text-only LLM draws step by step and sees the canvas only through a limited "periscope" view.</p>
@@ -388,8 +497,7 @@
     <div class="rows rv">
 
       <article id="p4" class="row" data-p="cloud sql com">
-        <span class="bar" aria-hidden="true"></span>
-        <span class="num">04</span>
+        <span class="num">05</span>
         <div class="title">
           <h3 class="display">Ship provisioning system</h3>
           <span class="who">MERCURY MARINE SERVICE · COMMERCIAL</span>
@@ -398,19 +506,8 @@
         <p class="tech">ASP.NET Core · SQL Server · EF Core · AWS EC2 · AWS S3</p>
       </article>
 
-      <article id="p5" class="row" data-p="sql com">
-        <span class="bar" aria-hidden="true"></span>
-        <span class="num">05</span>
-        <div class="title">
-          <h3 class="display">Production data fix</h3>
-          <span class="who">UNILINK · COMMERCIAL</span>
-        </div>
-        <p class="desc">Deleting a block did not remove all its related data. Found that 80% of records in two tables were leftovers from deleted blocks. Cleaned up the data and proposed ON DELETE CASCADE as a permanent fix. <strong>Table size reduced by 3x.</strong></p>
-        <p class="tech">SQL · EF Core · Data cleanup</p>
-      </article>
 
       <article id="p6" class="row" data-p="cloud sql own">
-        <span class="bar" aria-hidden="true"></span>
         <span class="num">06</span>
         <div class="title">
           <h3 class="display">Booking API</h3>
@@ -448,6 +545,7 @@
         <div class="body">
           <h3>.NET Developer, <a href="https://unil.ink" target="_blank" rel="noopener">UniLink</a> <span>· Remote</span></h3>
           <p class="intro">SaaS platform for creators: link-in-bio, e-commerce, email marketing and social scheduling. I work on the backend and on the AI features of the product.</p>
+          <details class="fold" open><summary>What I did</summary>
           <div class="areas">
             <div class="area"><h4>AI features</h4><ul>
               <li>Developed an AI-powered screenshot parser with the OpenAI SDK and multimodal LLMs. It turns a screenshot into JSON configurations for website blocks and styles.</li>
@@ -471,6 +569,7 @@
               <li>Cleaned up the data, reduced the table size by 3x and proposed ON DELETE CASCADE as a permanent fix.</li>
             </ul></div>
           </div>
+          </details>
           <p class="tech">C# · ASP.NET Core · Azure · Service Bus · OpenAI SDK · EF Core · Docker · GitHub Actions</p>
         </div>
       </article>
@@ -480,6 +579,7 @@
         <div class="body">
           <h3>.NET Developer, Mercury Marine Service <span>· Odessa</span></h3>
           <p class="intro">Backend developer in maritime logistics. I developed and supported the internal ship provisioning system of the company, in the same business I worked in for many years before IT.</p>
+          <details class="fold" open><summary>What I did</summary>
           <div class="areas">
             <div class="area"><h4>System &amp; APIs</h4><ul>
               <li>Developed and maintained REST APIs used by 50+ people every day.</li>
@@ -497,6 +597,7 @@
               <li>Worked with business users to understand their requirements and turn them into backend solutions.</li>
             </ul></div>
           </div>
+          </details>
           <p class="tech">C# · ASP.NET Core · EF Core · SQL Server · AWS EC2 · AWS S3 · Excel export</p>
         </div>
       </article>
@@ -506,6 +607,7 @@
         <div class="body">
           <h3>Before IT: Mercury Marine Service, MTA, IVT <span>· Odesa, Chornomorsk, Yuzhny, Mykolaiv</span></h3>
           <p class="intro">18 years in maritime operations: ship agent, freight forwarder, ship supply and ship repair coordination. This is why I understand business users and what they need from software.</p>
+          <details class="fold always"><summary>More about this work</summary>
           <div class="areas">
             <div class="area"><h4>Technical work on vessels</h4><ul>
               <li>Organised different kinds of technical work on vessels with teams of up to 20 people.</li>
@@ -525,6 +627,7 @@
               <li>Spare parts by ISSA and IMPA catalogues, cost calculation, ordering from suppliers.</li>
             </ul></div>
           </div>
+          </details>
         </div>
       </article>
     </div>
@@ -634,8 +737,23 @@
   const tracks = [...document.querySelectorAll('.mq')];
   tracks.forEach((el) => {
     const row = rows[el.dataset.row];
-    el.innerHTML = `<div>${row.map((t) => tile(t)).join('')}</div><div aria-hidden="true">${row.map((t) => tile(t, true)).join('')}</div>`;
+    el.innerHTML = `<div>${row.map((t) => tile(t)).join('')}</div>`;
   });
+  // Enough copies to fill any screen: one set moves out, the others still cover the full width.
+  const fill = () => tracks.forEach((el) => {
+    const set = el.firstElementChild.offsetWidth + 12;
+    if (set <= 12) return;
+    const need = Math.ceil(innerWidth / set) + 1;
+    while (el.children.length < need) {
+      const copy = document.createElement('div');
+      copy.setAttribute('aria-hidden', 'true');
+      copy.innerHTML = rows[el.dataset.row].map((t) => tile(t, true)).join('');
+      el.append(copy);
+    }
+  });
+  fill();
+  addEventListener('resize', fill);
+  document.fonts?.ready.then(fill);
 
   // ---- Moving rows and the ship on the career route
   const ship = document.getElementById('ship');
@@ -651,10 +769,10 @@
     const t = now - start;
     tracks.forEach((el, i) => {
       const speed = Number(el.dataset.speed);
-      const half = el.offsetWidth / 2 + 6;
-      if (!(half > 6)) return;
-      offsets[i] = (offsets[i] + Math.abs(speed) * dt) % half;
-      const x = speed > 0 ? -offsets[i] : offsets[i] - half;
+      const set = el.firstElementChild.offsetWidth + 12;
+      if (!(set > 12)) return;
+      offsets[i] = (offsets[i] + Math.abs(speed) * dt) % set;
+      const x = speed > 0 ? -offsets[i] : offsets[i] - set;
       el.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
     });
     if (t > 2600 && route.getTotalLength) {
@@ -681,6 +799,9 @@
     };
     requestAnimationFrame(step);
   }
+
+  // ---- On a phone the long lists start closed
+  if (matchMedia('(max-width: 700px)').matches) document.querySelectorAll('.fold:not(.always)').forEach((d) => { d.open = false; });
 
   // ---- Copy email
   const copy = document.getElementById('copy');

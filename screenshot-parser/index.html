@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI screenshot parser · Oleg Kasko</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oollego.github.io/screenshot-parser/">
+<meta property="og:title" content="AI screenshot parser · Oleg Kasko">
+<meta property="og:description" content="How a screenshot of a web page becomes an editable UniLink page: vision model, RAG, pixel measuring and a .NET 10 service.">
+<meta property="og:image" content="https://oollego.github.io/screenshot-parser/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B1F2A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='28' fill='%23F3EEE3' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
+<meta name="description" content="How a screenshot of a web page becomes an editable UniLink page: vision model, RAG, pixel measuring and a .NET 10 service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Oswald is for Russian headings: Big Shoulders has no Cyrillic. -->
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Original drawings of a made-up bakery. -->
+  <symbol id="loaf" viewBox="0 0 120 80">
+    <ellipse cx="60" cy="69" rx="48" ry="5" fill="#0B1F2A" opacity=".14"/>
+    <path d="M12 54C10 28 34 16 60 16s50 12 48 38c-1 10-8 14-18 14H30c-10 0-17-4-18-14Z" fill="#b5692b"/>
+    <path d="M17 51C16 30 37 20 60 20s44 10 43 31c-12 8-74 8-86 0Z" fill="#dc9446"/>
+    <path d="M24 40C30 28 44 23 58 23c-14 4-25 9-34 17Z" fill="#f0b86f"/>
+    <path d="M34 47c0-9 5-16 12-20 2 8-2 16-12 20ZM55 49c-1-9 3-18 9-23 4 8 0 18-9 23ZM77 47c-2-8 1-15 6-19 5 6 3 14-6 19Z" fill="#fbe3b8"/>
+  </symbol>
+  <symbol id="croissant" viewBox="0 0 120 80">
+    <ellipse cx="60" cy="69" rx="46" ry="5" fill="#0B1F2A" opacity=".14"/>
+    <g stroke="#a65c1c" stroke-width="2">
+      <path d="M8 62c-2-12 6-24 18-29l10 15c-10 2-16 8-18 17-3 2-9 1-10-3Z" fill="#dd9140"/>
+      <path d="M112 62c2-12-6-24-18-29L84 48c10 2 16 8 18 17 3 2 9 1 10-3Z" fill="#dd9140"/>
+      <path d="M22 35c5-8 13-13 22-15l5 27c-6 0-11 2-15 5Z" fill="#e9a450"/>
+      <path d="M98 35c-5-8-13-13-22-15l-5 27c6 0 11 2 15 5Z" fill="#e9a450"/>
+      <path d="M40 20c13-5 27-5 40 0l-7 29c-8-3-18-3-26 0Z" fill="#f2b765"/>
+    </g>
+    <path d="M50 22c6-1 13-1 19 0M31 31c3-3 6-5 9-6" stroke="#fde0ab" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cupcake" viewBox="0 0 120 80">
+    <ellipse cx="60" cy="73" rx="28" ry="4" fill="#0B1F2A" opacity=".14"/>
+    <path d="M37 46h46l-7 27H44Z" fill="#0F6E78"/>
+    <path d="M46 46l4 27M55 46l2 27M65 46l-2 27M74 46l-4 27" stroke="#6fb3b8" stroke-width="2"/>
+    <path d="M33 47c-6-8 1-15 8-14-1-9 8-12 13-9 2-7 12-7 14 0 6-3 13 1 12 9 8-1 13 7 7 14-10 5-44 5-54 0Z" fill="#f4a9b6"/>
+    <path d="M40 41c8 4 32 4 40-1M47 31c6 3 20 3 26-1" stroke="#fcd9df" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="61" cy="14" r="7" fill="#E8452C"/><path d="M61 8c1-4 4-6 8-6" stroke="#0B1F2A" stroke-width="2" fill="none"/>
+  </symbol>
+  <symbol id="scene" viewBox="0 0 280 112">
+    <rect width="280" height="112" fill="#f4d9ac"/>
+    <rect x="16" y="26" width="248" height="66" fill="#fbeccd"/>
+    <path d="M98 26v66M182 26v66" stroke="#c98a4b" stroke-width="4"/>
+    <rect y="92" width="280" height="20" fill="#7b4526"/><rect y="90" width="280" height="5" fill="#a96435"/>
+    <use href="#croissant" x="12" y="36" width="84" height="56"/><use href="#loaf" x="96" y="32" width="88" height="60"/><use href="#cupcake" x="182" y="34" width="84" height="56"/>
+    <g><path d="M0 0h28v16a14 14 0 0 1-28 0Z" fill="#E8452C"/><path d="M28 0h28v16a14 14 0 0 1-28 0Z" fill="#FBF8F1"/><path d="M56 0h28v16a14 14 0 0 1-28 0Z" fill="#E8452C"/><path d="M84 0h28v16a14 14 0 0 1-28 0Z" fill="#FBF8F1"/><path d="M112 0h28v16a14 14 0 0 1-28 0Z" fill="#E8452C"/><path d="M140 0h28v16a14 14 0 0 1-28 0Z" fill="#FBF8F1"/><path d="M168 0h28v16a14 14 0 0 1-28 0Z" fill="#E8452C"/><path d="M196 0h28v16a14 14 0 0 1-28 0Z" fill="#FBF8F1"/><path d="M224 0h28v16a14 14 0 0 1-28 0Z" fill="#E8452C"/><path d="M252 0h28v16a14 14 0 0 1-28 0Z" fill="#FBF8F1"/></g>
+  </symbol>
+</svg>
+<header class="top">
+  <a href="../index.html"><b>OK</b>Oleg Kasko</a>
+  <a data-t="t91" class="all" href="../index.html#projects">All projects</a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></div>
+</header>
+
+<section class="hero">
+  <p class="kicker">UniLink · AI · .NET 10</p>
+  <h1><span data-t="t92">A screenshot becomes</span> <em data-t="t93">an editable page</em></h1>
+  <p data-t="t94" class="sub">I built a service that reads a screenshot of any web page, splits it into sections and finds a matching UniLink block for each one. The user gets a draft with texts, colours and photos already in place.</p>
+  <div class="actions"><a data-t="t95" class="btn primary" href="#demo">See it work</a><a data-t="t96" class="btn" href="#built">How it is built</a></div>
+  <ul class="facts">
+    <li><b>79</b><span data-t="t97">block types to choose from</span></li>
+    <li><b>88%</b><span data-t="t98">right block among the candidates</span></li>
+    <li><b>19</b><span data-t="t99">block types it can create</span></li>
+    <li><b>320+</b><span data-t="t100">automated tests in the service</span></li>
+  </ul>
+</section>
+
+<section>
+  <p class="kicker"><span data-t="t120">Bridge</span></p>
+  <h2 data-t="t121">The real editor</h2>
+  <p class="sub" data-t="t130">The editor is real. The website inside it is replaced with a made-up computer shop.</p>
+  <div class="tabs"><button type="button" aria-pressed="false" data-t="tab0">Start</button><button type="button" aria-pressed="false" data-t="tab1">Choice of block</button><button type="button" aria-pressed="true" data-t="tab2">Texts and photos</button><button type="button" aria-pressed="false" data-t="tab3">Design</button><button type="button" aria-pressed="false" data-t="tab4">Cut a picture</button><button type="button" aria-pressed="false" data-t="tab5">Desktop view</button></div>
+  <figure class="snap"><a href="img/start.jpg" target="_blank" rel="noopener"><img src="img/start.jpg" width="1184" height="888" alt="Upload a screenshot or paste a website address."></a><figcaption data-t="t69">Upload a screenshot or paste a website address.</figcaption></figure>
+  <figure class="snap"><a href="img/choice.jpg" target="_blank" rel="noopener"><img src="img/choice.jpg" width="1600" height="1000" alt="AI says why it chose a block and offers others."></a><figcaption data-t="t70">AI says why it chose a block and offers others.</figcaption></figure>
+  <figure class="snap on"><a href="img/editor.jpg" target="_blank" rel="noopener"><img src="img/editor.jpg" width="1600" height="1000" alt="The screenshot, the new page and the fields side by side."></a><figcaption data-t="t71">The screenshot, the new page and the fields side by side.</figcaption></figure>
+  <figure class="snap"><a href="img/design.jpg" target="_blank" rel="noopener"><img src="img/design.jpg" width="1600" height="1000" alt="Colours come from the screenshot and can be changed."></a><figcaption data-t="t72">Colours come from the screenshot and can be changed.</figcaption></figure>
+  <figure class="snap"><a href="img/cutter.jpg" target="_blank" rel="noopener"><img src="img/cutter.jpg" width="1600" height="1000" alt="Frame the picture right on the screenshot."></a><figcaption data-t="t73">Frame the picture right on the screenshot.</figcaption></figure>
+  <figure class="snap"><a href="img/desktop.jpg" target="_blank" rel="noopener"><img src="img/desktop.jpg" width="1600" height="1000" alt="See the page as on a computer before creating it."></a><figcaption data-t="t74">See the page as on a computer before creating it.</figcaption></figure>
+</section>
+
+<section id="demo">
+  <p class="kicker"><span data-t="t101">Route</span></p>
+  <h2 data-t="t102">From picture to page</h2>
+  <div class="demo" data-step="1">
+    <ol class="steps">
+      <li><button type="button" data-go="1"><b>1</b><span data-t="t61">Add a screenshot</span></button></li>
+      <li><button type="button" data-go="2"><b>2</b><span data-t="t62">AI picks blocks</span></button></li>
+      <li><button type="button" data-go="3"><b>3</b><span data-t="t63">Check and edit</span></button></li>
+      <li><button type="button" data-go="4"><b>4</b><span data-t="t64">Create the page</span></button></li>
+    </ol>
+    <div class="stage">
+      <figure class="device old">
+        <figcaption data-t="t103">Screenshot</figcaption>
+        <div class="screen"><div class="scan"></div>
+          <div class="sec banner" style="--n:0"><svg class="scene" viewBox="0 0 280 112" preserveAspectRatio="xMidYMax slice"><use href="#scene"/></svg><strong>Maple Crumb Bakery</strong></div>
+          <div class="sec text" style="--n:1"><strong data-t="bkTitle">Fresh every morning</strong><p data-t="bkText">Sourdough, pastries and cakes baked from 5 a.m.</p></div>
+          <div class="sec cards" style="--n:2"><div><svg viewBox="0 0 120 80"><use href="#croissant"/></svg><em data-t="p1">Croissant</em></div><div><svg viewBox="0 0 120 80"><use href="#loaf"/></svg><em data-t="p2">Sourdough</em></div><div><svg viewBox="0 0 120 80"><use href="#cupcake"/></svg><em data-t="p3">Cupcake</em></div></div>
+          <div class="sec form" style="--n:3"><strong data-t="bkForm">Get the weekly menu</strong><i data-t="bkEmail">Your e-mail</i><u data-t="bkSend">Subscribe</u></div>
+        </div>
+      </figure>
+      <ol class="belt" aria-hidden="true">
+        <li style="--n:0"><span data-t="t57">Banner</span></li>
+        <li style="--n:1"><span data-t="t58">Text</span></li>
+        <li style="--n:2"><span data-t="t59">Cards</span></li>
+        <li style="--n:3"><span data-t="t60">Form</span></li>
+      </ol>
+      <figure class="device new">
+        <figcaption data-t="t104">UniLink page</figcaption>
+        <div class="screen">
+          <div class="slot" style="--n:0"><div class="blk banner"><svg class="scene" viewBox="0 0 280 112" preserveAspectRatio="xMidYMax slice"><use href="#scene"/></svg><strong>Maple Crumb Bakery</strong></div></div>
+          <div class="slot" style="--n:1"><div class="blk text"><strong><span data-t="t55" class="before">Fresh every morning</span><span data-t="t56" class="after">Warm bread at 7 a.m.</span></strong><p data-t="bkText">Sourdough, pastries and cakes baked from 5 a.m.</p></div></div>
+          <div class="slot" style="--n:2"><div class="blk cards"><div><svg viewBox="0 0 120 80"><use href="#croissant"/></svg><em data-t="p1">Croissant</em></div><div><svg viewBox="0 0 120 80"><use href="#loaf"/></svg><em data-t="p2">Sourdough</em></div><div><svg viewBox="0 0 120 80"><use href="#cupcake"/></svg><em data-t="p3">Cupcake</em></div></div></div>
+          <div class="slot" style="--n:3"><div class="blk form"><strong data-t="bkForm">Get the weekly menu</strong><i data-t="bkEmail">Your e-mail</i><u data-t="bkSend">Subscribe</u></div></div>
+          <div class="palette" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div data-t="t105" class="stamp">Page created</div>
+        </div>
+      </figure>
+    </div>
+    <div class="captions">
+      <p data-t="t65" data-cap=1>The user uploads a screenshot of a page, for example of an old site.</p>
+      <p data-t="t66" data-cap=2>AI finds the sections and picks a UniLink block for each one.</p>
+      <p data-t="t67" data-cap=3>The user fixes a text, changes a colour or takes another block.</p>
+      <p data-t="t68" data-cap=4>The draft becomes a real page made of ordinary blocks.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker"><span data-t="t106">Engine room</span></p>
+  <h2 data-t="t107">Six stages inside</h2>
+  <p data-t="t108" class="sub">AI does the seeing and the choosing. Ordinary code does everything that must be exact.</p>
+  <ol class="stages">
+    <li><svg viewBox="0 0 240 110" aria-hidden="true"><g class="strip" style="--n:0"><rect x="80" y="8" width="80" height="30" class="p"/><rect x="88" y="14" width="26" height="18" class="r"/><rect x="120" y="16" width="32" height="3" class="h"/><rect x="120" y="23" width="19" height="3" class="h"/><text x="70" y="27" class="mk">1</text></g><g class="strip" style="--n:1"><rect x="80" y="40" width="80" height="30" class="p"/><rect x="88" y="46" width="26" height="18" class="t"/><rect x="120" y="48" width="32" height="3" class="h"/><rect x="120" y="55" width="19" height="3" class="h"/><text x="70" y="59" class="mk">2</text></g><g class="strip" style="--n:2"><rect x="80" y="72" width="80" height="30" class="p"/><rect x="88" y="78" width="26" height="18" class="k"/><rect x="120" y="80" width="32" height="3" class="h"/><rect x="120" y="87" width="19" height="3" class="h"/><text x="70" y="91" class="mk">3</text></g><path d="M56 39H184M56 71H184" class="cut"/></svg><h3 data-t="t1">Cut</h3><p data-t="t2">A long page is cut into overlapping strips, in the empty gaps between sections. Each strip gets numbered marks.</p></li>
+    <li><svg viewBox="0 0 240 110" aria-hidden="true"><rect x="76" y="6" width="88" height="98" class="p"/><rect x="82" y="12" width="76" height="30" class="h"/><rect x="82" y="12" width="76" height="30" class="box" pathLength="100" style="--n:0"/><rect x="82" y="48" width="76" height="16" class="h"/><rect x="82" y="48" width="76" height="16" class="box" pathLength="100" style="--n:1"/><rect x="82" y="70" width="76" height="28" class="h"/><rect x="82" y="70" width="76" height="28" class="box" pathLength="100" style="--n:2"/><rect x="70" y="0" width="100" height="4" class="r ray"/></svg><h3 data-t="t3">See</h3><p data-t="t4">A vision model names every section and says what is in it. The answer must follow a strict JSON schema.</p></li>
+    <li><svg viewBox="0 0 240 110" aria-hidden="true"><g class="up"><rect x="76" y="8" width="88" height="46" class="p"/><rect x="84" y="28" width="72" height="26" class="t"/><rect x="84" y="14" width="60" height="3" class="h"/><rect x="84" y="21" width="36" height="3" class="h"/></g><g class="down"><rect x="76" y="54" width="88" height="46" class="p"/><rect x="84" y="54" width="72" height="18" class="t"/><rect x="84" y="80" width="60" height="3" class="h"/><rect x="84" y="87" width="36" height="3" class="h"/></g><path d="M58 54H182" class="cut seam"/></svg><h3 data-t="t5">Join</h3><p data-t="t6">The strips are joined again. A border that cuts through content moves to the nearest empty gap.</p></li>
+    <li><svg viewBox="0 0 240 110" aria-hidden="true"><path d="M122 54L98 34" class="ray2" pathLength="100" style="--n:0"/><path d="M122 54L146 30" class="ray2" pathLength="100" style="--n:1"/><path d="M122 54L152 70" class="ray2" pathLength="100" style="--n:2"/><path d="M122 54L92 74" class="ray2" pathLength="100" style="--n:3"/><circle cx="24" cy="20" r="4" class="k0"/><circle cx="46" cy="84" r="4" class="k0"/><circle cx="30" cy="56" r="4" class="k0"/><circle cx="60" cy="30" r="4" class="k0"/><circle cx="70" cy="96" r="4" class="k0"/><circle cx="190" cy="18" r="4" class="k0"/><circle cx="212" cy="48" r="4" class="k0"/><circle cx="196" cy="88" r="4" class="k0"/><circle cx="172" cy="102" r="4" class="k0"/><circle cx="222" cy="90" r="4" class="k0"/><circle cx="120" cy="8" r="4" class="k0"/><circle cx="16" cy="98" r="4" class="k0"/><circle cx="98" cy="34" r="6" class="t"/><circle cx="146" cy="30" r="6" class="t"/><circle cx="152" cy="70" r="6" class="t"/><circle cx="92" cy="74" r="6" class="t"/><circle cx="122" cy="54" r="8" class="ring"/><circle cx="122" cy="54" r="8" class="r"/></svg><h3 data-t="t7">Search</h3><p data-t="t8">Each section becomes a vector and is compared with 243 described looks of 79 blocks. Three to five candidates stay.</p></li>
+    <li><svg viewBox="0 0 240 110" aria-hidden="true"><g class="opt"><rect x="18" y="26" width="42" height="60" class="p"/><rect x="24" y="32" width="30" height="22" class="h"/><rect x="24" y="62" width="30" height="3" class="h"/><rect x="24" y="69" width="18" height="3" class="h"/></g><g class="best"><rect x="72" y="26" width="42" height="60" class="p"/><rect x="78" y="32" width="30" height="22" class="r"/><rect x="78" y="62" width="30" height="3" class="h"/><rect x="78" y="69" width="18" height="3" class="h"/></g><g class="opt"><rect x="126" y="26" width="42" height="60" class="p"/><rect x="132" y="32" width="30" height="22" class="h"/><rect x="132" y="62" width="30" height="3" class="h"/><rect x="132" y="69" width="18" height="3" class="h"/></g><g class="opt"><rect x="180" y="26" width="42" height="60" class="p"/><rect x="186" y="32" width="30" height="22" class="h"/><rect x="186" y="62" width="30" height="3" class="h"/><rect x="186" y="69" width="18" height="3" class="h"/></g><g class="tick"><circle cx="116" cy="16" r="11" class="t"/><path d="M110 16l4 5 8-9" class="chk"/></g></svg><h3 data-t="t9">Choose</h3><p data-t="t10">The model looks at the section and its candidates, picks a block and its view, and reads the texts.</p></li>
+    <li><svg viewBox="0 0 240 110" aria-hidden="true"><rect x="24" y="12" width="12" height="12" fill="#8a5230" class="px" style="--n:0"/><rect x="37" y="12" width="12" height="12" fill="#c97f3d" class="px" style="--n:1"/><rect x="50" y="12" width="12" height="12" fill="#8a5230" class="px" style="--n:2"/><rect x="63" y="12" width="12" height="12" fill="#c97f3d" class="px" style="--n:3"/><rect x="76" y="12" width="12" height="12" fill="#8a5230" class="px" style="--n:4"/><rect x="89" y="12" width="12" height="12" fill="#c97f3d" class="px" style="--n:5"/><rect x="102" y="12" width="12" height="12" fill="#8a5230" class="px" style="--n:6"/><rect x="115" y="12" width="12" height="12" fill="#c97f3d" class="px" style="--n:7"/><rect x="24" y="25" width="12" height="12" fill="#fbe9d0" class="px" style="--n:1"/><rect x="37" y="25" width="12" height="12" fill="#c97f3d" class="px" style="--n:2"/><rect x="50" y="25" width="12" height="12" fill="#c97f3d" class="px" style="--n:3"/><rect x="63" y="25" width="12" height="12" fill="#fbe9d0" class="px" style="--n:4"/><rect x="76" y="25" width="12" height="12" fill="#fbe9d0" class="px" style="--n:5"/><rect x="89" y="25" width="12" height="12" fill="#c97f3d" class="px" style="--n:6"/><rect x="102" y="25" width="12" height="12" fill="#c97f3d" class="px" style="--n:7"/><rect x="115" y="25" width="12" height="12" fill="#fbe9d0" class="px" style="--n:0"/><rect x="24" y="38" width="12" height="12" fill="#e8b06a" class="px" style="--n:2"/><rect x="37" y="38" width="12" height="12" fill="#c97f3d" class="px" style="--n:3"/><rect x="50" y="38" width="12" height="12" fill="#e8b06a" class="px" style="--n:4"/><rect x="63" y="38" width="12" height="12" fill="#c97f3d" class="px" style="--n:5"/><rect x="76" y="38" width="12" height="12" fill="#e8b06a" class="px" style="--n:6"/><rect x="89" y="38" width="12" height="12" fill="#c97f3d" class="px" style="--n:7"/><rect x="102" y="38" width="12" height="12" fill="#e8b06a" class="px" style="--n:0"/><rect x="115" y="38" width="12" height="12" fill="#c97f3d" class="px" style="--n:1"/><rect x="24" y="51" width="12" height="12" fill="#c97f3d" class="px" style="--n:3"/><rect x="37" y="51" width="12" height="12" fill="#c97f3d" class="px" style="--n:4"/><rect x="50" y="51" width="12" height="12" fill="#fbe9d0" class="px" style="--n:5"/><rect x="63" y="51" width="12" height="12" fill="#fbe9d0" class="px" style="--n:6"/><rect x="76" y="51" width="12" height="12" fill="#c97f3d" class="px" style="--n:7"/><rect x="89" y="51" width="12" height="12" fill="#c97f3d" class="px" style="--n:0"/><rect x="102" y="51" width="12" height="12" fill="#fbe9d0" class="px" style="--n:1"/><rect x="115" y="51" width="12" height="12" fill="#fbe9d0" class="px" style="--n:2"/><rect x="24" y="64" width="12" height="12" fill="#8a5230" class="px" style="--n:4"/><rect x="37" y="64" width="12" height="12" fill="#c97f3d" class="px" style="--n:5"/><rect x="50" y="64" width="12" height="12" fill="#8a5230" class="px" style="--n:6"/><rect x="63" y="64" width="12" height="12" fill="#c97f3d" class="px" style="--n:7"/><rect x="76" y="64" width="12" height="12" fill="#8a5230" class="px" style="--n:0"/><rect x="89" y="64" width="12" height="12" fill="#c97f3d" class="px" style="--n:1"/><rect x="102" y="64" width="12" height="12" fill="#8a5230" class="px" style="--n:2"/><rect x="115" y="64" width="12" height="12" fill="#c97f3d" class="px" style="--n:3"/><rect x="24" y="77" width="12" height="12" fill="#fbe9d0" class="px" style="--n:5"/><rect x="37" y="77" width="12" height="12" fill="#c97f3d" class="px" style="--n:6"/><rect x="50" y="77" width="12" height="12" fill="#c97f3d" class="px" style="--n:7"/><rect x="63" y="77" width="12" height="12" fill="#fbe9d0" class="px" style="--n:0"/><rect x="76" y="77" width="12" height="12" fill="#fbe9d0" class="px" style="--n:1"/><rect x="89" y="77" width="12" height="12" fill="#c97f3d" class="px" style="--n:2"/><rect x="102" y="77" width="12" height="12" fill="#c97f3d" class="px" style="--n:3"/><rect x="115" y="77" width="12" height="12" fill="#fbe9d0" class="px" style="--n:4"/><rect x="24" y="90" width="12" height="12" fill="#e8b06a" class="px" style="--n:6"/><rect x="37" y="90" width="12" height="12" fill="#c97f3d" class="px" style="--n:7"/><rect x="50" y="90" width="12" height="12" fill="#e8b06a" class="px" style="--n:0"/><rect x="63" y="90" width="12" height="12" fill="#c97f3d" class="px" style="--n:1"/><rect x="76" y="90" width="12" height="12" fill="#e8b06a" class="px" style="--n:2"/><rect x="89" y="90" width="12" height="12" fill="#c97f3d" class="px" style="--n:3"/><rect x="102" y="90" width="12" height="12" fill="#e8b06a" class="px" style="--n:4"/><rect x="115" y="90" width="12" height="12" fill="#c97f3d" class="px" style="--n:5"/><path d="M136 56H158M151 49l7 7-7 7" class="arr"/><rect x="172" y="12" width="44" height="18" fill="#8a5230" stroke="#0B1F2A" stroke-width="2" class="sw" style="--n:0"/><rect x="172" y="36" width="44" height="18" fill="#c97f3d" stroke="#0B1F2A" stroke-width="2" class="sw" style="--n:1"/><rect x="172" y="60" width="44" height="18" fill="#e8b06a" stroke="#0B1F2A" stroke-width="2" class="sw" style="--n:2"/><rect x="172" y="84" width="44" height="18" fill="#fbe9d0" stroke="#0B1F2A" stroke-width="2" class="sw" style="--n:3"/></svg><h3 data-t="t11">Measure</h3><p data-t="t12">Colours and photo frames are found in the pixels, without AI. Fonts are matched with Google Fonts.</p></li>
+  </ol>
+</section>
+
+<section>
+  <p class="kicker"><span data-t="t109">Charts</span></p>
+  <h2 data-t="t110">AI chooses, it does not guess</h2>
+  <p data-t="t111" class="sub">Each of the 79 blocks has a card: how it looks, when to take it and when not. The search (RAG) finds the closest cards, and the model decides between them.</p>
+  <div class="trace">
+    <p data-t="t75" class="trace-head">A real example from a test run</p>
+    <div class="row" style="--d:0"><b data-t="t76">AI sees</b><span data-t="t77">“A grid of recipe cards, each with a photo and a title.”</span></div>
+    <div class="row" style="--d:1"><b data-t="t78">Search finds</b><span><i class="score">Recipe<u style="--v:0.68"></u><small>0.68</small></i><i class="score">Shop<u style="--v:0.63"></u><small>0.63</small></i><i class="score">Page list<u style="--v:0.62"></u><small>0.62</small></i><i class="score">Gallery<u style="--v:0.61"></u><small>0.61</small></i></span></div>
+    <div class="row" style="--d:2"><b data-t="t79">Card rules add</b><span data-t="t80">Blog. The Recipe card says that a grid of recipe cards belongs to Blog.</span></div>
+    <div class="row win" style="--d:3"><b data-t="t81">AI chooses</b><span data-t="t82">Blog, “feed” view: a grid of articles with titles and photos</span></div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker"><span data-t="t112">Soundings</span></p>
+  <h2 data-t="t113">Measured, not assumed</h2>
+  <p data-t="t114" class="sub">The test set has 41 screenshots of real sites and link pages, phone and desktop, with the right block marked for each section. Prompt and model changes are checked on its screenshots.</p>
+  <div class="grid two">
+    <div class="card"><h3 data-t="t115">Quality</h3><ul class="bars">
+    <li><p><span data-t="t83">Right block among the candidates</span><b>88%</b></p><u style="--v:0.88"></u><small data-t="t84">133 sections from 19 screenshots</small></li>
+    <li><p><span data-t="t85">Right block at the final choice</span><b>89%</b></p><u style="--v:0.89"></u><small data-t="t86">76 of 85 sections from 11 screenshots, best of the last two runs</small></li>
+    </ul></div>
+    <div class="card"><h3 data-t="t116">Two models, same six screenshots</h3><ul class="bars">
+    <li><p><span data-t="t87">Claude Haiku</span><b>39 / 48</b></p><u style="--v:0.8125"></u><small data-t="t88">about 10 times cheaper on the block choice</small></li>
+    <li class="dim"><p><span data-t="t89">gpt-4o</span><b>36 / 48</b></p><u style="--v:0.75"></u><small data-t="t90">the first model of the project</small></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="built">
+  <p class="kicker"><span data-t="t117">Holds</span></p>
+  <h2 data-t="t118">How it is built</h2>
+  <p data-t="t119" class="sub">The parser is a separate service. It has no access to the UniLink database and does not store the screenshots.</p>
+  <ul class="grid three pats">
+    <li class="card"><h3 data-t="t21">Clean Architecture</h3><p data-t="t22">The domain has the rules and knows nothing about AI, HTTP or the database.</p></li>
+    <li class="card"><h3 data-t="t23">Ports and adapters</h3><p data-t="t24">OpenAI and Claude sit behind the same interfaces. One setting switches between them.</p></li>
+    <li class="card"><h3 data-t="t25">Background queue</h3><p data-t="t26">The API answers 202 at once. A background worker does the analysis and saves partial results.</p></li>
+    <li class="card"><h3 data-t="t27">Structured outputs</h3><p data-t="t28">Every model answer follows a JSON schema, so code can check it.</p></li>
+    <li class="card"><h3 data-t="t29">RAG in memory</h3><p data-t="t30">79 blocks do not need a vector database. The service does not start if the vectors are out of date.</p></li>
+    <li class="card"><h3 data-t="t31">Small failures</h3><p data-t="t32">If the search fails for one section, the others go on.</p></li>
+  </ul>
+</section>
+
+<section>
+  <p class="kicker"><span data-t="t122">Controls</span></p>
+  <h2 data-t="t123">The user stays in control</h2>
+  <p data-t="t124" class="sub">AI makes the first draft. Nothing is created until the user agrees.</p>
+  <ul class="grid four">
+    <li class="card"><h3 data-t="t39">Upload or paste</h3><p data-t="t40">PNG, JPG or WebP up to 20 MB, or a website address.</p></li>
+    <li class="card"><h3 data-t="t41">Phone or desktop</h3><p data-t="t42">UniLink takes the screenshot of the site itself, in either size.</p></li>
+    <li class="card"><h3 data-t="t43">Change the block</h3><p data-t="t44">Switch a section to another block or view. The texts follow.</p></li>
+    <li class="card"><h3 data-t="t45">Edit texts</h3><p data-t="t46">Rewrite a heading, add or remove items and buttons.</p></li>
+    <li class="card"><h3 data-t="t47">Choose pictures</h3><p data-t="t48">Cut a picture from the screenshot or take one from the library.</p></li>
+    <li class="card"><h3 data-t="t49">Set the look</h3><p data-t="t50">Colours, alignment, spacing and the style of each block.</p></li>
+    <li class="card"><h3 data-t="t51">Arrange sections</h3><p data-t="t52">Join two sections, split them again or leave one out.</p></li>
+    <li class="card"><h3 data-t="t53">Preview</h3><p data-t="t54">See the page on a phone and on a desktop before creating it.</p></li>
+  </ul>
+</section>
+
+<section class="final">
+  <p class="kicker"><span data-t="t125">Equipment</span></p>
+  <h2 data-t="t126">Technologies</h2>
+  <dl class="tech">
+    <div><dt data-t="t33">Backend</dt><dd><span>C#</span><span>.NET 10</span><span>ASP.NET Core</span><span>EF Core</span><span>SQLite</span><span>BackgroundService</span><span>Serilog</span></dd></div>
+    <div><dt data-t="t34">AI</dt><dd><span>Vision models</span><span>Claude Haiku</span><span>gpt-4o</span><span>Embeddings</span><span>RAG</span><span>Structured outputs</span><span>Prompt engineering</span></dd></div>
+    <div><dt data-t="t35">Images</dt><dd><span>SkiaSharp</span></dd></div>
+    <div><dt data-t="t36">Frontend</dt><dd><span>React</span><span>TypeScript</span><span>Redux Toolkit</span><span>Redux-Saga</span></dd></div>
+    <div><dt data-t="t37">Quality</dt><dd><span>xUnit</span><span>Integration tests</span><span>Labelled test set</span><span>Eval tool</span></dd></div>
+    <div><dt data-t="t38">Tools</dt><dd><span>Developed with Claude Code</span></dd></div>
+  </dl>
+</section>
+
+<a class="back" href="../index.html#projects">&larr; Oleg Kasko: portfolio</a>
+<script src="app.js"></script>
+</body>
+</html>
