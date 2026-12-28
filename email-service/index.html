@@ -69,7 +69,7 @@ code { font:14px/1.5 var(--mono); color:var(--teal); }
 .on .steps li { opacity:1; transform:none; }
 .chips { display:flex; flex-wrap:wrap; gap:10px; }
 .chips li { border:2px solid var(--ink); background:var(--paper); padding:8px 16px; font:500 14px var(--mono); transition:.2s; }
-.chips li:hover { background:var(--ink); color:var(--bg); transform:translateY(-3px); }
+.chips li:hover { background:var(--ink); color:var(--bg); }
 .chips.sm { margin-top:14px; gap:8px; } .chips.sm li { padding:4px 10px; border-width:1.5px; }
 .card p.small { color:var(--muted); font-size:15px; margin-top:14px; }
 
@@ -270,7 +270,20 @@ code { font:14px/1.5 var(--mono); color:var(--teal); }
 
 <section>
   <div class="rv">
-    <span class="kicker">08 / Fleet</span>
+    <span class="kicker">08 / Draft</span>
+    <h2>AI writes the first draft</h2>
+    <p class="sub">Describe the letter in plain words. The service asks an OpenAI model for a complete email and saves it as a normal template.</p>
+    <div class="grid g3">
+      <div class="card" style="--c:var(--ink)"><h3>You describe</h3><p>“Welcome email for a SaaS product, friendly tone, with a button to start.” You can also choose the language.</p></div>
+      <div class="card" style="--c:var(--red)"><h3>AI answers in JSON</h3><p>Subject, preview text, HTML and plain text. Places for the name and the unsubscribe link are already in the letter.</p></div>
+      <div class="card" style="--c:var(--teal)"><h3>The service checks</h3><p>If the answer is not valid JSON, nothing is saved. A good draft becomes a template that people can edit and send.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="rv">
+    <span class="kicker">09 / Fleet</span>
     <h2>Campaigns for many people at once</h2>
     <p class="sub">Send now, on a date or when an event happens. Pause, resume or cancel.</p>
     <div class="grid g3">
@@ -283,7 +296,7 @@ code { font:14px/1.5 var(--mono); color:var(--teal); }
 
 <section>
   <div class="rv">
-    <span class="kicker">09 / Storms</span>
+    <span class="kicker">10 / Storms</span>
     <h2>When things go wrong</h2>
     <p class="sub">Mail servers fail and queues deliver a message twice. Both are expected.</p>
     <div class="grid g2">
@@ -312,7 +325,7 @@ code { font:14px/1.5 var(--mono); color:var(--teal); }
 
 <section>
   <div class="rv">
-    <span class="kicker">10 / Holds</span>
+    <span class="kicker">11 / Holds</span>
     <h2>Inside</h2>
     <p class="sub">Clean Architecture keeps the rules apart from the technology.</p>
     <div class="arch">
@@ -324,7 +337,7 @@ code { font:14px/1.5 var(--mono); color:var(--teal); }
 
 <section>
   <div class="rv">
-    <span class="kicker">11 / Equipment</span>
+    <span class="kicker">12 / Equipment</span>
     <h2>Built with</h2>
     <dl class="tech" style="margin-top:24px">
       <div><dt>Platform</dt><dd><ul class="chips"><li>C#</li><li>.NET 9</li><li>ASP.NET Core</li><li>Hosted services</li></ul></dd></div>
@@ -340,7 +353,7 @@ code { font:14px/1.5 var(--mono); color:var(--teal); }
 
 <section>
   <div class="rv">
-    <span class="kicker">12 / Cargo</span>
+    <span class="kicker">13 / Cargo</span>
     <h2>Example letters</h2>
     <div style="margin-top:24px"></div>
     <div class="grid g2 letters">

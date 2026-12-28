@@ -60,7 +60,7 @@
   /* ---- buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 600; border: 2px solid var(--ink); cursor: pointer; font: inherit;
     transition: transform .14s cubic-bezier(.2, 0, 0, 1), background-color .14s, color .14s, border-color .14s; }
-  .btn:hover, .btn:focus-visible { transform: translateY(-2px); background-color: var(--teal) !important; color: var(--paper) !important; border-color: var(--teal) !important; }
+  .btn:hover, .btn:focus-visible { background-color: var(--teal) !important; color: var(--paper) !important; border-color: var(--teal) !important; }
   .btn:active { transform: translateY(0); }
   .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
   .btn-dark { background: var(--ink); color: var(--bg); }
@@ -140,17 +140,17 @@
   .pj:has(.f-own:hover, .f-own:focus) [data-p]:not([data-p~=own]) { opacity: .2; }
 
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 24px; }
-  .card { background: var(--paper); border: 2px solid var(--ink); padding: 28px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 90px; transition: transform .24s cubic-bezier(.2, 0, 0, 1), opacity .24s; }
-  .card:hover { transform: translateY(-4px); }
+  .card { background: var(--paper); border: 2px solid var(--ink); padding: 28px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 90px; transition: opacity .24s; }
   .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--mono); font-size: 14px; font-weight: 500; }
   .badge { border: 1.5px solid var(--teal); color: var(--teal); padding: 3px 9px; font-weight: 500; text-align: right; }
   .badge.own { border-color: var(--ink); color: var(--ink); }
   .card h3 { margin: 0; font-size: 38px; }
   .flow { display: flex; flex-direction: column; gap: 8px; font-family: var(--mono); font-size: 14px; color: var(--muted); }
-  .flow .line { position: relative; height: 9px; }
+  .flow .line { position: relative; height: 9px; overflow: hidden; }
   .flow .line::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1.5px; background: var(--ink); }
-  .pk { position: absolute; left: 0; top: 0; width: 9px; height: 9px; background: var(--red); transition: left 4s ease-in-out; }
-  .card:hover .pk { left: calc(100% - 9px); }
+  .pk { position: absolute; inset: 0; transition: transform 4s ease-in-out; will-change: transform; }
+  .pk::before { content: ""; position: absolute; left: 0; top: 0; width: 9px; height: 9px; background: var(--red); }
+  .card:hover .pk { transform: translateX(calc(100% - 9px)); }
   .flow .steps { display: flex; justify-content: space-between; gap: 8px; }
   .card p { margin: 0; }
   .card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: var(--muted); }
@@ -421,7 +421,7 @@
       </figure>
     </article>
 
-    <article id="p2" class="feature rv" data-p="msg cloud sql com">
+    <article id="p2" class="feature rv" data-p="ai msg cloud sql com">
       <div class="feature-text">
         <div class="card-top"><span>02</span><span class="badge">UNILINK · COMMERCIAL</span></div>
         <h3 class="display">Event-driven email service</h3>
@@ -431,6 +431,7 @@
           <li><strong>Event-driven:</strong> events and commands arrive through Azure Service Bus.</li>
           <li><strong>Inbox pattern:</strong> a repeated event is recognised by its id and skipped.</li>
           <li><strong>Retry with backoff:</strong> a failed letter is sent again after a growing pause.</li>
+          <li><strong>AI drafts:</strong> describe a letter in plain words, and an OpenAI model writes the subject, text and HTML template.</li>
           <li><strong>Clean Architecture:</strong> business rules are apart from the database and the queue.</li>
         </ul>
 </details>
